@@ -285,6 +285,34 @@
   .alemania li strong { color: var(--blanco); }
   .alemania li::before { content: ''; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; border: 1.5px dashed var(--naranja); background: radial-gradient(circle, var(--naranja) 0 4px, transparent 5px); }
 
+  /* ---------- Tarifas de importación (fondo claro) ---------- */
+  .tarifas { background: var(--claro); color: var(--navy); padding: clamp(80px, 10vw, 140px) 0; }
+  .tarifas .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 5vw, 60px); }
+  .tarifas h2 { font-size: clamp(34px, 4.4vw, 60px); margin-top: 12px; }
+  .tarifas .cabeza p { max-width: 460px; color: var(--gris); }
+  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .pack { position: relative; display: flex; flex-direction: column; gap: 18px; background: var(--blanco); color: var(--navy); border-radius: 22px; padding: clamp(26px, 3vw, 36px); border: 1.5px solid rgb(15 26 44 / .08); box-shadow: 0 1px 0 rgb(15 26 44 / .06), 0 22px 48px -28px rgb(15 26 44 / .35); }
+  .pack.destacado { background: var(--navy); color: var(--blanco); border: 2px solid var(--naranja); box-shadow: 0 28px 60px -28px rgb(15 26 44 / .65); }
+  .pack .etiqueta { font-weight: 700; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--naranja); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pack .recomendado { background: var(--naranja); color: var(--navy); font-weight: 800; font-size: 11px; letter-spacing: .14em; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  .pack h3 { font-size: clamp(24px, 2.2vw, 30px); }
+  .pack .precio-pack { display: flex; align-items: baseline; gap: 10px; }
+  .pack .precio-pack strong { font-weight: 800; font-style: italic; font-size: clamp(38px, 3.4vw, 48px); line-height: 1; }
+  .pack.destacado .precio-pack strong { color: var(--naranja); }
+  .pack .precio-pack span { font-size: 14px; font-weight: 600; color: var(--gris); }
+  .pack.destacado .precio-pack span { color: rgb(255 255 255 / .65); }
+  .pack .para-ti { font-size: 15.5px; color: var(--gris); border-bottom: 1px solid rgb(15 26 44 / .1); padding-bottom: 16px; }
+  .pack.destacado .para-ti { color: rgb(255 255 255 / .8); border-bottom-color: rgb(255 255 255 / .12); }
+  .pack ul { list-style: none; padding: 0; display: grid; gap: 11px; font-size: 15.5px; margin-bottom: auto; }
+  .pack li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; color: #2b3547; }
+  .pack.destacado li { color: rgb(255 255 255 / .9); }
+  .pack li::before { content: ''; width: 9px; height: 9px; margin-top: 8px; border-radius: 50%; background: var(--naranja); }
+  .pack .boton { margin-top: 10px; justify-content: center; width: 100%; }
+  .nota-tarifas { margin-top: 28px; padding: 20px 24px; border-radius: 16px; background: var(--blanco); border: 1px dashed rgb(15 26 44 / .22); color: #3b4659; font-size: 15px; display: grid; gap: 6px; }
+  .nota-tarifas strong { color: var(--navy); }
+  .js .packs .rev:nth-child(2) { transition-delay: .1s; }
+  .js .packs .rev:nth-child(3) { transition-delay: .2s; }
+
   /* ---------- Franja ---------- */
   .franja { background: var(--naranja); color: var(--navy); overflow: hidden; padding: 14px 0; }
   .cinta { display: flex; width: max-content; animation: desliza 38s linear infinite; }
@@ -382,6 +410,7 @@
     .lista-pasos { grid-template-columns: repeat(2, 1fr); }
     .tarjetas { grid-template-columns: repeat(2, 1fr); }
     .tarjeta { min-height: 480px; padding: 28px; }
+    .packs { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
   }
   /* ---------- Móvil ---------- */
   @media (max-width: 760px) {
@@ -458,7 +487,8 @@
       <li><a class="titular" href="#coches"><small>03</small>Coches en venta</a></li>
       <li><a class="titular" href="#compromiso"><small>04</small>Nuestro compromiso</a></li>
       <li><a class="titular" href="#como"><small>05</small>Cómo trabajamos</a></li>
-      <li><a class="titular" href="#contacto"><small>06</small>Contacto</a></li>
+      <li><a class="titular" href="#tarifas"><small>06</small>Tarifas de importación</a></li>
+      <li><a class="titular" href="#contacto"><small>07</small>Contacto</a></li>
     </ul>
     <p class="contacto-menu">WhatsApp: <a href="https://wa.me/34746082151" data-wa="Hola, os escribo desde la web de Coches Müller." target="_blank" rel="noopener">+34 746 082 151</a> · <a href="mailto:info@cochesmuller.com">info@cochesmuller.com</a></p>
     <p class="redes-menu">
@@ -516,12 +546,12 @@
         <p>Una selección de coches para todos los gustos, revisados a fondo y listos para conducir, con 12 meses de garantía.</p>
         <span class="mas">Me interesa <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
-      <a class="tarjeta rev" href="https://wa.me/34746082151" data-wa="Hola, quiero encargar un coche con la importación a la carta." target="_blank" rel="noopener">
+      <a class="tarjeta rev" href="#tarifas">
         <img src="img/importacion.webp" width="900" height="692" loading="lazy" alt="Camión portacoches cargado de coches en una autopista">
         <span class="num" aria-hidden="true">02</span>
         <h3 class="titular">Importación a la carta</h3>
         <p>¿Buscas un coche concreto? Lo encontramos en Alemania, lo revisamos, lo traemos y lo matriculamos por ti. Tú solo eliges.</p>
-        <span class="mas">Encargar mi coche <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
+        <span class="mas">Ver tarifas <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
       <a class="tarjeta rev" href="https://wa.me/34746082151" data-wa="Hola, me gustaría pedir asesoramiento para comprar o importar un coche." target="_blank" rel="noopener">
         <img src="img/revision.webp" width="900" height="600" loading="lazy" alt="Mecánico revisando el motor de un coche con el capó abierto">
@@ -680,7 +710,69 @@
           <li><span><strong>Mejor equipados.</strong> Por el mismo dinero suelen traer más extras que aquí.</span></li>
           <li><span><strong>Nada a ciegas.</strong> Vamos a ver cada coche en persona antes de comprarlo.</span></li>
         </ul>
-        <a class="boton boton-lleno" href="#contacto">Escríbenos</a>
+        <a class="boton boton-lleno" href="#tarifas">Ver tarifas de importación</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarifas" id="tarifas">
+    <div class="envoltura">
+      <div class="cabeza rev">
+        <div>
+          <p class="antetitulo">Importación a la carta</p>
+          <h2 class="titular">Elige cuánto quieres que hagamos por ti.</h2>
+        </div>
+        <p>Tres modalidades con honorarios claros, desde la búsqueda y el asesoramiento hasta entregarte el coche matriculado en mano.</p>
+      </div>
+      <div class="packs">
+        <article class="pack rev">
+          <p class="etiqueta"><span>Pack 1</span></p>
+          <h3 class="titular">Búsqueda y asesoramiento</h3>
+          <p class="precio-pack"><strong>390 €</strong><span>IVA incluido</span></p>
+          <p class="para-ti">Para ti si quieres comprarlo y traerlo por tu cuenta, pero sin ir a ciegas.</p>
+          <ul>
+            <li>Buscamos las mejores unidades en Alemania según tu presupuesto.</li>
+            <li>Filtramos anuncios, revisamos historial y descartamos trampas.</li>
+            <li>Hablamos con el vendedor y negociamos el precio por ti.</li>
+            <li>Te calculamos el coste real puesto en España (impuestos, ITV y matrícula).</li>
+            <li>Te indicamos paso a paso qué papeles pedir para cerrar la compra sin sustos.</li>
+          </ul>
+          <a class="boton boton-oscuro" href="https://wa.me/34746082151" data-wa="Hola, me interesa el Pack 1 (Búsqueda y asesoramiento · 390 €) para importar un coche de Alemania." target="_blank" rel="noopener"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Elegir Pack 1</a>
+        </article>
+
+        <article class="pack rev">
+          <p class="etiqueta"><span>Pack 2</span></p>
+          <h3 class="titular">Importación gestionada</h3>
+          <p class="precio-pack"><strong>990 €</strong><span>IVA incluido</span></p>
+          <p class="para-ti">Para ti si quieres que lo gestionemos todo a distancia y olvidarte del papeleo.</p>
+          <ul>
+            <li>Todo lo incluido en el Pack 1.</li>
+            <li>Comprobamos todos los papeles del coche antes de pagar un euro.</li>
+            <li>Gestionamos la compra con el vendedor alemán a tu nombre.</li>
+            <li>Organizamos la traída a España (transporte o placas de exportación).</li>
+            <li>Hacemos los impuestos y la matriculación en España.</li>
+          </ul>
+          <a class="boton boton-oscuro" href="https://wa.me/34746082151" data-wa="Hola, me interesa el Pack 2 (Importación gestionada · 990 €) para importar un coche de Alemania." target="_blank" rel="noopener"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Elegir Pack 2</a>
+        </article>
+
+        <article class="pack destacado rev">
+          <p class="etiqueta"><span>Pack 3</span><span class="recomendado">Opción recomendada</span></p>
+          <h3 class="titular">Llave en mano</h3>
+          <p class="precio-pack"><strong>1.490 €</strong><span>IVA incluido</span></p>
+          <p class="para-ti">Solo 500 € más que el Pack 2 y tú no te ocupas de nada.</p>
+          <ul>
+            <li>Todo lo incluido en los Packs 1 y 2.</li>
+            <li><strong>Vamos a Alemania a revisar el coche en persona</strong> antes de comprarlo.</li>
+            <li>Lo recogemos y lo bajamos a España.</li>
+            <li>Pasamos la ITV de importación y lo dejamos matriculado.</li>
+            <li>Te lo entregamos en mano, listo para conducir.</li>
+          </ul>
+          <a class="boton boton-lleno" href="https://wa.me/34746082151" data-wa="Hola, me interesa el Pack 3 (Llave en mano · 1.490 €) para importar un coche de Alemania." target="_blank" rel="noopener"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Elegir Pack 3</a>
+        </article>
+      </div>
+      <div class="nota-tarifas rev">
+        <p><strong>Honorarios fijos (IVA incluido) y sin sorpresas.</strong> El coche se paga directamente al vendedor en Alemania a tu nombre y nuestros honorarios van en factura aparte.</p>
+        <p>Los gastos externos (transporte o viaje, placas, seguro, ITV, impuestos y tasas) se presupuestan aparte y al detalle por escrito antes de empezar.</p>
       </div>
     </div>
   </section>
@@ -723,7 +815,9 @@
         <label class="ancho">¿Qué te interesa?
           <select name="servicio">
             <option value="compraventa">Comprar uno de vuestros coches</option>
-            <option value="importacion">Importación a la carta</option>
+            <option value="pack3">Importación · Pack 3 Llave en mano (1.490 €)</option>
+            <option value="pack2">Importación · Pack 2 Importación gestionada (990 €)</option>
+            <option value="pack1">Importación · Pack 1 Búsqueda y asesoramiento (390 €)</option>
             <option value="consultoria">Consultoría de coches e importación</option>
             <option value="venta">Que vendáis mi coche</option>
             <option value="otra">Otra consulta</option>
@@ -764,6 +858,7 @@
           <li><a href="#compromiso">Nuestro compromiso</a></li>
           <li><a href="#como">Cómo trabajamos</a></li>
           <li><a href="#alemania">Por qué Alemania</a></li>
+          <li><a href="#tarifas">Tarifas de importación</a></li>
         </ul>
       </div>
       <div>
