@@ -544,6 +544,7 @@
     html { scroll-behavior: auto; }
   }
 </style>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -1374,6 +1375,7 @@
       ...['coche', 'presupuesto', 'comentarios'].filter((k) => cfg[k]).map((k) => [cfg[k].clave, d[k]]),
     ].filter(([, v]) => String(v ?? '').trim()).map(([k, v]) => `${k}: ${String(v).trim()}`);
     const url = whatsapp(['Hola, os escribo desde la web de Coches Müller.', ...lineas].join('\n'));
+    if (typeof window.gtag === 'function') window.gtag('event', 'enviar_formulario_whatsapp', { event_category: 'contacto', servicio: form.elements.servicio.value });
     // Con 'noopener' window.open devuelve siempre null: se abre normal y se corta el opener a mano
     const ventana = window.open(url, '_blank');
     if (ventana) ventana.opener = null; else location.href = url;
