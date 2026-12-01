@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coches Müller · Coches modernos revisados y listos para conducir · Pontevedra</title>
-<meta name="description" content="Elegidos como si fueran nuestros. Seleccionamos coches modernos, los revisamos en persona y te los entregamos listos para conducir, con 12 meses de garantía. O Morrazo, Pontevedra.">
+<title>Coches Müller · Importación de Alemania y venta en Pontevedra</title>
+<meta name="description" content="Importación de coches de Alemania a la carta, compraventa revisada con 12 meses de garantía y venta a comisión en O Morrazo, Vigo, Pontevedra y Galicia.">
 <!-- Vista previa al compartir el enlace (WhatsApp, redes...) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coches Müller">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://cochesmuller.com/">
-<meta property="og:title" content="Coches Müller">
-<meta property="og:description" content="Elegidos como si fueran nuestros. Coches modernos seleccionados, revisados en persona y listos para conducir.">
+<meta property="og:title" content="Coches Müller · Importación de Alemania y compraventa en Pontevedra">
+<meta property="og:description" content="Importación de coches de Alemania a la carta, compraventa revisada con 12 meses de garantía y venta a comisión en Pontevedra y Galicia.">
 <meta property="og:image" content="https://cochesmuller.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,17 +40,83 @@
       "name": "Coches Müller",
       "alternateName": ["Coches Muller", "Coches Mueller"],
       "slogan": "Elegidos como si fueran nuestros.",
-      "description": "Compraventa de coches, importación a la carta, consultoría de coches e importación y venta de tu coche a comisión. Revisamos cada coche en persona y lo entregamos listo para conducir.",
+      "description": "Compraventa de coches revisados, importación de coches de Alemania a la carta, consultoría automotriz y venta de tu coche a comisión en O Morrazo, Vigo, Pontevedra y Galicia.",
       "url": "https://cochesmuller.com/",
       "logo": "https://cochesmuller.com/logo.png",
-      "image": "https://cochesmuller.com/og.png",
+      "image": "https://cochesmuller.com/og.png?v=2",
       "telephone": "+34746082151",
       "email": "info@cochesmuller.com",
+      "priceRange": "€€",
       "address": { "@type": "PostalAddress", "addressRegion": "Pontevedra", "addressCountry": "ES" },
       "areaServed": [
         { "@type": "Place", "name": "O Morrazo" },
-        { "@type": "AdministrativeArea", "name": "Provincia de Pontevedra" }
+        { "@type": "City", "name": "Vigo" },
+        { "@type": "AdministrativeArea", "name": "Provincia de Pontevedra" },
+        { "@type": "AdministrativeArea", "name": "Galicia" }
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de Coches Müller",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Compraventa de coches revisados",
+              "url": "https://cochesmuller.com/compraventa-pontevedra/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "390",
+            "priceCurrency": "EUR",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Importación de coches de Alemania · Pack 1 Búsqueda y asesoramiento",
+              "url": "https://cochesmuller.com/importacion-alemania/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "890",
+            "priceCurrency": "EUR",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Importación de coches de Alemania · Pack 2 Importación gestionada",
+              "url": "https://cochesmuller.com/importacion-alemania/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": "1490",
+              "priceCurrency": "EUR"
+            },
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Importación de coches de Alemania · Pack 3 Llave en mano",
+              "url": "https://cochesmuller.com/importacion-alemania/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Consultoría de coches e importación",
+              "url": "https://cochesmuller.com/#servicios"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Venta de tu coche a comisión",
+              "url": "https://cochesmuller.com/vender-tu-coche/"
+            }
+          }
+        ]
+      },
       "sameAs": ["https://www.instagram.com/cochesmuller/", "https://www.tiktok.com/@cochesmuller"]
     }
   ]
@@ -144,7 +210,7 @@
   .js .logo-portada .rueda-2 { animation: llega-rueda .75s cubic-bezier(.33,1,.68,1) .35s both; }
   .js .logo-portada .rueda-1 { animation: llega-rueda .75s cubic-bezier(.33,1,.68,1) .5s both; }
   .js .portada .texto > :not(.logo-portada) { animation: sube .8s cubic-bezier(.2,.7,.2,1) var(--retraso, 0s) both; }
-  .portada h1 { --retraso: .6s; }
+  .portada .marca-portada { --retraso: .6s; }
   .portada .lema { --retraso: .75s; }
   .portada .apoyo { --retraso: .85s; }
   .portada .acciones { --retraso: .95s; }
@@ -153,10 +219,11 @@
   @keyframes entra-m { from { transform: translateX(-55%) skewX(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes llega-rueda { 0% { transform: translateX(-360%); opacity: 0; } 25% { opacity: 1; } 72% { transform: translateX(5%) scale(1.06, .94); } 86% { transform: translateX(-1.5%) scale(.98, 1.02); } 100% { transform: none; opacity: 1; } }
   @keyframes sube { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .portada h1 { margin-top: clamp(14px, 2vw, 22px); font-size: clamp(44px, 7vw, 104px); letter-spacing: .03em; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
-  .portada h1 .apellido { color: var(--naranja); }
+  .portada .marca-portada { margin-top: clamp(14px, 2vw, 22px); font-size: clamp(44px, 7vw, 104px); letter-spacing: .03em; text-shadow: 0 2px 30px rgb(0 0 0 / .45); }
+  .portada .marca-portada .apellido { color: var(--naranja); }
   .lema { margin-top: clamp(10px, 1.4vw, 16px); font-weight: 600; font-style: italic; font-size: clamp(21px, 2.4vw, 32px); letter-spacing: .01em; text-shadow: 0 2px 18px rgb(0 0 0 / .55); }
   .portada .apoyo { margin: 16px auto 0; max-width: 600px; font-size: clamp(16px, 1.5vw, 18px); color: rgb(255 255 255 / .88); text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .portada h1.apoyo { font-weight: 400; }
   .portada .acciones { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
   .zona { margin-top: 22px; font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: rgb(255 255 255 / .85); text-shadow: 0 1px 10px rgb(0 0 0 / .9), 0 0 2px rgb(0 0 0 / .8); }
   .bajar { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid rgb(255 255 255 / .6); border-radius: 14px; }
@@ -546,14 +613,14 @@
           <circle class="rueda rueda-2" cx="678" cy="966" r="154" fill="#ff6b2c"/>
           <polygon class="letra-m" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round" points="962,640 1266,640 1300,905 1448,640 1752,640 1628,1282 1414,1282 1462,975 1290,1282 1152,1282 1120,972 1040,1282 828,1282"/>
         </svg>
-        <h1 class="titular" aria-label="Coches Müller">COCHES <span class="apellido">M<span class="u">U</span>LLER</span></h1>
+        <p class="titular marca-portada" aria-label="Coches Müller">COCHES <span class="apellido">M<span class="u">U</span>LLER</span></p>
         <p class="lema">Elegidos como si fueran nuestros.</p>
-        <p class="apoyo">Coches modernos seleccionados, revisados en persona y listos para conducir.</p>
+        <h1 class="apoyo">Importación de coches de Alemania y compraventa revisada en Pontevedra y Galicia.</h1>
         <div class="acciones">
           <a class="boton boton-lleno" href="#coches">Ver coches en venta</a>
           <a class="boton boton-borde" href="#servicios">Nuestros servicios</a>
         </div>
-        <p class="zona">O Morrazo · Pontevedra</p>
+        <p class="zona">O Morrazo · Vigo · Pontevedra · Galicia</p>
         <div class="redes-portada">
           <a href="https://wa.me/34746082151" data-wa="Hola, os escribo desde la web de Coches Müller." target="_blank" rel="noopener" aria-label="WhatsApp de Coches Müller (+34 746 082 151)"><svg aria-hidden="true"><use href="#wa"/></svg></a>
           <a href="https://www.instagram.com/cochesmuller/" target="_blank" rel="noopener" aria-label="Instagram de Coches Müller (@cochesmuller)"><svg aria-hidden="true"><use href="#ig"/></svg></a>
@@ -573,19 +640,19 @@
       <p>Llévate uno de nuestros coches, encárganos el que buscas, déjate asesorar o deja que vendamos el tuyo.</p>
     </div>
     <div class="tarjetas">
-      <a class="tarjeta rev" href="https://wa.me/34746082151" data-wa="Hola, me interesa comprar uno de vuestros coches." target="_blank" rel="noopener">
+      <a class="tarjeta rev" href="compraventa-pontevedra/">
         <img src="img/coche-a-la-carta.webp" width="900" height="1125" loading="lazy" alt="Mano sujetando la llave de un coche junto a un coche plateado">
         <span class="num" aria-hidden="true">01</span>
         <h3 class="titular">Compraventa de coches</h3>
         <p>Una selección de coches para todos los gustos, revisados a fondo y listos para conducir, con 12 meses de garantía.</p>
-        <span class="mas">Me interesa <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
+        <span class="mas">Ver servicio <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
-      <a class="tarjeta rev" href="#tarifas">
+      <a class="tarjeta rev" href="importacion-alemania/">
         <img src="img/importacion.webp" width="900" height="692" loading="lazy" alt="Camión portacoches cargado de coches en una autopista">
         <span class="num" aria-hidden="true">02</span>
         <h3 class="titular">Importación a la carta</h3>
         <p>¿Buscas un coche concreto? Lo encontramos en Alemania, lo revisamos, lo traemos y lo matriculamos por ti. Tú solo eliges.</p>
-        <span class="mas">Ver tarifas <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
+        <span class="mas">Ver servicio y tarifas <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
       <a class="tarjeta rev" href="https://wa.me/34746082151" data-wa="Hola, me gustaría pedir asesoramiento para comprar o importar un coche." target="_blank" rel="noopener">
         <img src="img/revision.webp" width="900" height="1205" loading="lazy" alt="Especialista realizando una diagnosis electrónica OBD2 a un coche moderno">
@@ -594,12 +661,12 @@
         <p>Te asesoramos para elegir bien, tanto en el mercado nacional como en el internacional: qué modelo comprar, qué revisar, cuánto te costará y, si viene de fuera, los trámites para importarlo, lo hagas tú o lo hagamos nosotros.</p>
         <span class="mas">Pedir asesoramiento <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
-      <a class="tarjeta rev" href="https://wa.me/34746082151" data-wa="Hola, me gustaría que os encargarais de la venta de mi coche." target="_blank" rel="noopener">
+      <a class="tarjeta rev" href="vender-tu-coche/">
         <img src="img/venta.webp" width="900" height="1350" loading="lazy" alt="Una mano entrega la llave de un coche a otra">
         <span class="num" aria-hidden="true">04</span>
         <h3 class="titular">Venta de tu coche</h3>
         <p>Nos encargamos de vender tu coche de forma profesional, a cambio de una comisión. Antes comprobamos que es una unidad bien cuidada, con los mantenimientos al día y libre de vicios ocultos.</p>
-        <span class="mas">Vender mi coche <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
+        <span class="mas">Cómo lo vendemos <span class="flecha" aria-hidden="true"><svg><use href="#flecha"/></svg></span></span>
       </a>
     </div>
   </section>
@@ -1034,11 +1101,11 @@
       <div>
         <h3>Explora</h3>
         <ul>
-          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="importacion-alemania/">Importación de Alemania</a></li>
+          <li><a href="compraventa-pontevedra/">Compraventa en Pontevedra</a></li>
+          <li><a href="vender-tu-coche/">Vender tu coche</a></li>
           <li><a href="#coches">Coches en venta</a></li>
           <li><a href="#compromiso">Nuestro compromiso</a></li>
-          <li><a href="#como">Cómo trabajamos</a></li>
-          <li><a href="#alemania">Por qué Alemania</a></li>
           <li><a href="#tarifas">Tarifas de importación</a></li>
         </ul>
       </div>
