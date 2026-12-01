@@ -353,6 +353,7 @@
   .directo a:hover { color: var(--naranja); }
   form { background: var(--navy-2); border: 1px solid rgb(255 255 255 / .08); border-radius: 22px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .7); }
   label { display: grid; gap: 7px; font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .75); }
+  form label[hidden] { display: none; }
   .ancho { grid-column: 1 / -1; }
   input, textarea, select { font: inherit; font-size: 16px; color: var(--blanco); background: var(--navy); border: 1px solid rgb(255 255 255 / .14); border-radius: 12px; padding: 13px 14px; width: 100%; transition: border-color .2s, box-shadow .2s; }
   select { appearance: none; cursor: pointer; padding-right: 44px; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23ff6b2c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; }
@@ -986,10 +987,10 @@
             <option value="otra">Otra consulta</option>
           </select>
         </label>
-        <label class="ancho">Nombre<input name="nombre" autocomplete="name" required></label>
-        <label class="ancho">¿Qué coche te interesa o buscas?<input name="coche" placeholder="Ej.: Audi A3 Sportback automático" required></label>
-        <label class="ancho">Presupuesto aproximado (€)<input name="presupuesto" inputmode="numeric" placeholder="Ej.: 20.000"></label>
-        <label class="ancho">Algo más que debamos saber<textarea name="comentarios" placeholder="Año, kilómetros, color, para cuándo lo necesitas…"></textarea></label>
+        <label class="ancho"><span class="lbl">Nombre</span><input name="nombre" autocomplete="name" required></label>
+        <label class="ancho" data-campo="coche"><span class="lbl">¿Qué coche te interesa?</span><input name="coche" placeholder="Ej.: Audi A3 Cabrio o un modelo parecido" required></label>
+        <label class="ancho" data-campo="presupuesto" hidden><span class="lbl">Presupuesto aproximado (€)</span><input name="presupuesto" inputmode="numeric" placeholder="Ej.: 18.000"></label>
+        <label class="ancho" data-campo="comentarios"><span class="lbl">¿Qué duda tienes o cuándo te vendría bien?</span><textarea name="comentarios" placeholder="Disponibilidad, prueba, preguntas…"></textarea></label>
         <button class="boton boton-lleno" type="submit"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</button>
         <p class="nota" id="nota" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
       </form>
@@ -1170,21 +1171,76 @@
   const whatsapp = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = whatsapp(a.dataset.wa); });
 
-  // Web estática: el formulario prepara el mensaje y abre WhatsApp para enviarlo
+  // Web estática: el formulario adapta los campos según el servicio y abre WhatsApp con el mensaje listo
   const form = document.getElementById('formulario');
   const nota = document.getElementById('nota');
+  const IMPORTACION_CFG = {
+    coche: { label: '¿Qué coche buscas en Alemania?', placeholder: 'Ej.: Audi A3 Sportback automático', clave: 'Coche', required: true },
+    presupuesto: { label: 'Presupuesto aproximado (€)', placeholder: 'Ej.: 18.000', clave: 'Presupuesto' },
+    comentarios: { label: 'Año, km, extras o enlace si ya viste alguno', placeholder: 'Año mínimo, kilómetros, motor, extras o enlaces…', clave: 'Detalles' },
+  };
+  const CAMPOS_POR_SERVICIO = {
+    compraventa: {
+      coche: { label: '¿Qué coche te interesa?', placeholder: 'Ej.: Audi A3 Cabrio o un modelo parecido', clave: 'Coche', required: true },
+      presupuesto: null,
+      comentarios: { label: '¿Qué duda tienes o cuándo te vendría bien?', placeholder: 'Disponibilidad, prueba, preguntas…', clave: 'Comentarios' },
+    },
+    pack3: IMPORTACION_CFG,
+    pack2: IMPORTACION_CFG,
+    pack1: IMPORTACION_CFG,
+    consultoria: {
+      coche: { label: '¿Sobre qué coche o decisión necesitas ayuda?', placeholder: 'Ej.: duda entre Golf GTD y A3 TDI, o un anuncio concreto', clave: 'Tema / coche', required: true },
+      presupuesto: { label: 'Presupuesto aproximado (€, opcional)', placeholder: 'Ej.: 15.000', clave: 'Presupuesto' },
+      comentarios: { label: 'Cuéntanos tu caso', placeholder: 'Qué dudas tienes, si ya viste algún anuncio…', clave: 'Detalles' },
+    },
+    venta: {
+      coche: { label: '¿Qué coche quieres vender?', placeholder: 'Ej.: Audi A3 2018 · 110.000 km', clave: 'Coche a vender', required: true },
+      presupuesto: { label: 'Precio orientativo que tienes en mente (€, opcional)', placeholder: 'Ej.: 14.500', clave: 'Precio orientativo' },
+      comentarios: { label: 'Estado, extras y mantenimiento', placeholder: 'Motor, año, km, libro de mantenimiento, estado general…', clave: 'Estado y extras' },
+    },
+    otra: {
+      coche: null,
+      presupuesto: null,
+      comentarios: { label: '¿En qué podemos ayudarte?', placeholder: 'Cuéntanos tu consulta…', clave: 'Consulta', required: true },
+    },
+  };
+  const adaptarFormulario = () => {
+    const cfg = CAMPOS_POR_SERVICIO[form.elements.servicio.value] || CAMPOS_POR_SERVICIO.compraventa;
+    ['coche', 'presupuesto', 'comentarios'].forEach((campo) => {
+      const wrap = form.querySelector(`[data-campo="${campo}"]`);
+      const input = form.elements[campo];
+      const def = cfg[campo];
+      wrap.hidden = !def;
+      input.required = !!(def && def.required);
+      if (def) {
+        wrap.querySelector('.lbl').textContent = def.label;
+        input.placeholder = def.placeholder;
+      }
+    });
+  };
+  form.elements.servicio.addEventListener('change', adaptarFormulario);
+  adaptarFormulario();
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const cfg = CAMPOS_POR_SERVICIO[form.elements.servicio.value] || CAMPOS_POR_SERVICIO.compraventa;
     const d = Object.fromEntries(new FormData(form));
-    const falta = ['nombre', 'coche'].find((k) => !String(d[k]).trim());
+    const obligatorios = ['nombre', ...['coche', 'presupuesto', 'comentarios'].filter((k) => cfg[k]?.required)];
+    const falta = obligatorios.find((k) => !String(d[k] ?? '').trim());
     if (falta) {
-      nota.textContent = 'Rellena al menos tu nombre y el coche que te interesa.';
+      nota.textContent = falta === 'nombre'
+        ? 'Rellena tu nombre antes de enviar.'
+        : falta === 'comentarios'
+          ? 'Cuéntanos brevemente tu consulta antes de enviar.'
+          : 'Indica el coche o consulta antes de enviar.';
       form.elements[falta].focus();
       return;
     }
     const servicio = form.elements.servicio.selectedOptions[0].textContent;
     const lineas = [
-      ['Me interesa', servicio], ['Nombre', d.nombre], ['Coche', d.coche], ['Presupuesto', d.presupuesto], ['Comentarios', d.comentarios],
+      ['Me interesa', servicio],
+      ['Nombre', d.nombre],
+      ...['coche', 'presupuesto', 'comentarios'].filter((k) => cfg[k]).map((k) => [cfg[k].clave, d[k]]),
     ].filter(([, v]) => String(v ?? '').trim()).map(([k, v]) => `${k}: ${String(v).trim()}`);
     const url = whatsapp(['Hola, os escribo desde la web de Coches Müller.', ...lineas].join('\n'));
     // Con 'noopener' window.open devuelve siempre null: se abre normal y se corta el opener a mano
