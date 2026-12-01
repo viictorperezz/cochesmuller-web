@@ -237,6 +237,8 @@
   .coche .estado::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); animation: latido 1.8s ease-in-out infinite; }
   @keyframes latido { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.65); } }
   .coche .estado { display: inline-flex; align-items: center; gap: 8px; position: absolute; top: 20px; left: 20px; background: var(--naranja); color: var(--navy); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; }
+  .coche .estado.reservado { background: #f5a524; color: var(--navy); }
+  .coche .estado.reservado::before { animation: none; }
   .coche .datos { padding: clamp(26px, 3vw, 42px); display: grid; gap: 18px; align-content: start; }
   .coche h3 { font-size: clamp(28px, 2.6vw, 38px); }
   .coche .precio { font-weight: 800; font-style: italic; font-size: clamp(34px, 3vw, 44px); line-height: 1; }
@@ -587,7 +589,7 @@
             <button class="principal" type="button" aria-label="Ver la foto en grande">
               <img src="img/coches/audi-a3-cabrio/01.webp" width="1080" height="1440" loading="lazy" alt="Audi A3 Cabrio negro descapotado, de lado, junto al mar">
             </button>
-            <span class="estado">Disponible</span>
+            <span class="estado reservado">Reservado</span>
             <button class="nav ant" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
             <button class="nav sig" type="button" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
             <span class="contador" aria-live="polite">1 / 11</span>
@@ -651,8 +653,8 @@
             </div>
           </details>
           <div class="acciones">
-            <a class="boton boton-lleno" href="https://wa.me/34746082151" data-wa="Hola, me interesa el Audi A3 Cabrio Full Extras de 2011 (10.990 €) que tenéis en la web." target="_blank" rel="noopener"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Me interesa</a>
-            <a class="boton boton-oscuro" href="https://es.wallapop.com/item/audi-a3-descapotable-full-extras-1319574176" target="_blank" rel="noopener">Comprar en Wallapop</a>
+            <a class="boton boton-lleno" href="https://wa.me/34746082151" data-wa="Hola, he visto que el Audi A3 Cabrio está reservado. Me gustaría que me avisarais si queda libre o buscar uno parecido." target="_blank" rel="noopener"><svg class="icono-wa" aria-hidden="true"><use href="#wa"/></svg>Quiero uno parecido</a>
+            <a class="boton boton-oscuro" href="#tarifas">Ver tarifas de importación</a>
           </div>
         </div>
       </article>
