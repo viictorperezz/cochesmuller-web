@@ -351,13 +351,22 @@
   .directo span { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .55); }
   .directo a { font-size: 22px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--naranja); justify-self: start; }
   .directo a:hover { color: var(--naranja); }
-  form { background: var(--navy-2); border: 1px solid rgb(255 255 255 / .08); border-radius: 22px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .7); }
-  label { display: grid; gap: 7px; font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .75); }
+  form { background: var(--navy-2); border: 1px solid rgb(255 255 255 / .08); border-radius: 22px; padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .7); color-scheme: dark; }
+  label, .campo-grupo { display: grid; gap: 7px; font-size: 14px; font-weight: 500; color: rgb(255 255 255 / .75); }
   form label[hidden] { display: none; }
   .ancho { grid-column: 1 / -1; }
-  input, textarea, select { font: inherit; font-size: 16px; color: var(--blanco); background: var(--navy); border: 1px solid rgb(255 255 255 / .14); border-radius: 12px; padding: 13px 14px; width: 100%; transition: border-color .2s, box-shadow .2s; }
-  select { appearance: none; cursor: pointer; padding-right: 44px; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23ff6b2c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; }
-  select:focus { outline: none; border-color: var(--naranja); box-shadow: 0 0 0 3px rgb(255 107 44 / .25); }
+  input, textarea, .desplegable-btn { font: inherit; font-size: 16px; color: var(--blanco); background: var(--navy); border: 1px solid rgb(255 255 255 / .14); border-radius: 12px; padding: 13px 14px; width: 100%; transition: border-color .2s, box-shadow .2s; }
+  .desplegable { position: relative; }
+  .desplegable-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; }
+  .desplegable-btn svg { width: 18px; height: 18px; flex: none; color: var(--naranja); transition: transform .2s; }
+  .desplegable.abierto .desplegable-btn, .desplegable-btn:focus-visible { outline: none; border-color: var(--naranja); box-shadow: 0 0 0 3px rgb(255 107 44 / .25); }
+  .desplegable.abierto .desplegable-btn svg { transform: rotate(180deg); }
+  .desplegable-lista { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px; background: var(--navy-3); border: 1px solid rgb(255 107 44 / .35); border-radius: 14px; box-shadow: 0 22px 48px -12px rgb(0 0 0 / .75); max-height: 290px; overflow-y: auto; }
+  .desplegable-lista[hidden] { display: none; }
+  .desplegable-lista button { width: 100%; border: 0; background: transparent; color: rgb(255 255 255 / .88); font: inherit; font-size: 15px; line-height: 1.35; text-align: left; padding: 10px 12px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: background .15s, color .15s; }
+  .desplegable-lista button:hover, .desplegable-lista button:focus-visible { outline: none; background: rgb(255 107 44 / .14); color: var(--blanco); }
+  .desplegable-lista button[aria-selected="true"] { background: rgb(255 107 44 / .2); color: var(--naranja); font-weight: 600; }
+  .desplegable-lista button[aria-selected="true"]::after { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--naranja); }
   input::placeholder, textarea::placeholder { color: rgb(255 255 255 / .35); }
   input:focus, textarea:focus { outline: none; border-color: var(--naranja); box-shadow: 0 0 0 3px rgb(255 107 44 / .25); }
   textarea { resize: vertical; min-height: 104px; }
@@ -976,17 +985,25 @@
         </div>
       </div>
       <form class="rev" id="formulario" novalidate>
-        <label class="ancho">¿Qué te interesa?
-          <select name="servicio">
-            <option value="compraventa">Comprar uno de vuestros coches</option>
-            <option value="pack3">Importación · Pack 3 Llave en mano (desde 1.490 €)</option>
-            <option value="pack2">Importación · Pack 2 Importación gestionada (890 €)</option>
-            <option value="pack1">Importación · Pack 1 Búsqueda y asesoramiento (390 €)</option>
-            <option value="consultoria">Consultoría de coches e importación</option>
-            <option value="venta">Que vendáis mi coche</option>
-            <option value="otra">Otra consulta</option>
-          </select>
-        </label>
+        <div class="ancho campo-grupo">
+          <span class="lbl" id="lbl-servicio">¿Qué te interesa?</span>
+          <input type="hidden" name="servicio" value="compraventa">
+          <div class="desplegable" id="desplegable-servicio">
+            <button type="button" class="desplegable-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-servicio">
+              <span class="desplegable-valor">Comprar uno de vuestros coches</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="desplegable-lista" role="listbox" aria-labelledby="lbl-servicio" hidden>
+              <li><button type="button" role="option" data-valor="compraventa" aria-selected="true">Comprar uno de vuestros coches</button></li>
+              <li><button type="button" role="option" data-valor="pack3" aria-selected="false">Importación · Pack 3 Llave en mano (desde 1.490 €)</button></li>
+              <li><button type="button" role="option" data-valor="pack2" aria-selected="false">Importación · Pack 2 Importación gestionada (890 €)</button></li>
+              <li><button type="button" role="option" data-valor="pack1" aria-selected="false">Importación · Pack 1 Búsqueda y asesoramiento (390 €)</button></li>
+              <li><button type="button" role="option" data-valor="consultoria" aria-selected="false">Consultoría de coches e importación</button></li>
+              <li><button type="button" role="option" data-valor="venta" aria-selected="false">Que vendáis mi coche</button></li>
+              <li><button type="button" role="option" data-valor="otra" aria-selected="false">Otra consulta</button></li>
+            </ul>
+          </div>
+        </div>
         <label class="ancho"><span class="lbl">Nombre</span><input name="nombre" autocomplete="name" required></label>
         <label class="ancho" data-campo="coche"><span class="lbl">¿Qué coche te interesa?</span><input name="coche" placeholder="Ej.: Audi A3 Cabrio o un modelo parecido" required></label>
         <label class="ancho" data-campo="presupuesto" hidden><span class="lbl">Presupuesto aproximado (€)</span><input name="presupuesto" inputmode="numeric" placeholder="Ej.: 18.000"></label>
@@ -1218,7 +1235,54 @@
       }
     });
   };
-  form.elements.servicio.addEventListener('change', adaptarFormulario);
+  const desplegable = document.getElementById('desplegable-servicio');
+  const btnServicio = desplegable.querySelector('.desplegable-btn');
+  const valorServicio = desplegable.querySelector('.desplegable-valor');
+  const listaServicio = desplegable.querySelector('.desplegable-lista');
+  const opcionesServicio = [...listaServicio.querySelectorAll('[role="option"]')];
+  const toggleDesplegable = (abrir) => {
+    const abierto = abrir ?? listaServicio.hidden;
+    listaServicio.hidden = !abierto;
+    desplegable.classList.toggle('abierto', abierto);
+    btnServicio.setAttribute('aria-expanded', String(abierto));
+  };
+  document.getElementById('lbl-servicio').addEventListener('click', () => {
+    btnServicio.focus();
+    toggleDesplegable();
+  });
+  btnServicio.addEventListener('click', () => toggleDesplegable());
+  btnServicio.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      toggleDesplegable(true);
+      (listaServicio.querySelector('[aria-selected="true"]') || opcionesServicio[0]).focus();
+    }
+  });
+  listaServicio.addEventListener('keydown', (e) => {
+    const i = opcionesServicio.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      opcionesServicio[(i + 1) % opcionesServicio.length].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      opcionesServicio[(i - 1 + opcionesServicio.length) % opcionesServicio.length].focus();
+    }
+  });
+  opcionesServicio.forEach((op) => op.addEventListener('click', () => {
+    form.elements.servicio.value = op.dataset.valor;
+    valorServicio.textContent = op.textContent;
+    opcionesServicio.forEach((o) => o.setAttribute('aria-selected', String(o === op)));
+    toggleDesplegable(false);
+    adaptarFormulario();
+    btnServicio.focus();
+  }));
+  document.addEventListener('click', (e) => { if (!desplegable.contains(e.target) && e.target.id !== 'lbl-servicio') toggleDesplegable(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !listaServicio.hidden) {
+      toggleDesplegable(false);
+      btnServicio.focus();
+    }
+  });
   adaptarFormulario();
 
   form.addEventListener('submit', (e) => {
@@ -1236,7 +1300,7 @@
       form.elements[falta].focus();
       return;
     }
-    const servicio = form.elements.servicio.selectedOptions[0].textContent;
+    const servicio = valorServicio.textContent;
     const lineas = [
       ['Me interesa', servicio],
       ['Nombre', d.nombre],
